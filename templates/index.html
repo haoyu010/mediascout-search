@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>海鸥 · MediaScout 资源搜索</title>
+<style>
+:root{--bg:#070b14;--bg2:#0a0e14;--card:#121a28;--border:rgba(255,255,255,.1);--t1:#f1f5f9;--t2:#a3b1c6;--t3:#6b7a90;--pri:#60a5fa;--pri2:#3b82f6;--pur:#a78bfa;--grn:#34d399;--yel:#fbbf24;--red:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 10% -10%,rgba(59,130,246,.14),transparent),radial-gradient(900px 500px at 100% 0,rgba(167,139,250,.12),transparent),var(--bg);color:var(--t1);font-family:Inter,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 80px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.logo .sub{font-size:11px;color:var(--t3);font-weight:500;margin-left:8px}
+.spacer{flex:1}
+.st{font-size:12px;color:var(--t3);display:flex;gap:14px;align-items:center}
+.st b{color:var(--grn);font-weight:600}
+.hero{text-align:center;padding:26px 0 30px}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--t3);font-size:13px}
+.bar{display:flex;gap:10px;max-width:820px;margin:0 auto}
+.bar input{flex:1;padding:16px 20px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--t1);font-size:16px;outline:none}
+.bar input:focus{border-color:var(--pri);box-shadow:0 0 0 4px rgba(96,165,250,.15)}
+.bar button{padding:16px 30px;border-radius:14px;border:none;background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.bar button:disabled{opacity:.5;cursor:wait}
+.hints{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.hint{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--t2);font-size:12px;cursor:pointer}
+.hint:hover{border-color:var(--pri);color:var(--t1)}
+.toolbar{display:flex;align-items:center;gap:10px;margin:26px 0 14px;flex-wrap:wrap}
+.sum{color:var(--t2);font-size:13px}
+.tabs{display:flex;gap:6px}
+.tab{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--t2);font-size:12px;cursor:pointer}
+.tab.act{background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff;border-color:transparent}
+.sel{margin-left:auto;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--t1);font-size:12px;outline:none}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{border:1px solid var(--border);background:var(--card);border-radius:14px;padding:14px 18px}
+.card:hover{border-color:rgba(96,165,250,.5)}
+.row1{display:flex;align-items:flex-start;gap:10px}
+.tt{font-size:15px;font-weight:600;word-break:break-all;flex:1}
+.tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:8px;flex-shrink:0}
+.tag.e{background:rgba(52,211,153,.16);color:var(--grn)}
+.tag.s{background:rgba(96,165,250,.16);color:var(--pri)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11px;color:var(--t2);background:rgba(255,255,255,.06);border-radius:6px;padding:2px 8px}
+.chip.q{color:#fbbf24}.chip.se{color:#a78bfa}.chip.sz{color:#34d399}.chip.who{color:#f472b6}
+.lk{margin-top:10px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);border-radius:9px;padding:8px 10px}
+.lk code{flex:1;font-size:11px;color:var(--t2);word-break:break-all;font-family:Consolas,monospace}
+.lk button{padding:5px 12px;border-radius:7px;border:1px solid var(--border);background:rgba(255,255,255,.07);color:var(--t1);font-size:11px;cursor:pointer;flex-shrink:0}
+.lk button:hover{border-color:var(--pri)}
+.lk button.done{color:var(--grn);border-color:rgba(52,211,153,.4)}
+.empty{text-align:center;padding:60px 0;color:var(--t3);font-size:14px}
+.spinner{width:22px;height:22px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--pri);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:var(--red);text-align:center;padding:20px}
+@media(max-width:640px){.hero h1{font-size:25px}.bar{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">🕊️ MediaScout <span class="sub">海鸥版 · 资源搜索</span></div>
+    <div class="spacer"></div>
+    <div class="st" id="st"></div>
+  </div>
+
+  <div class="hero">
+    <h1>想找什么，<span>直接搜</span></h1>
+    <p>1461 资源库 · 全网搜 · 115 分享 / ED2K 直链一把梭</p>
+  </div>
+
+  <div class="bar">
+    <input id="q" type="text" placeholder="输入片名 / 剧名 / 关键词，回车搜索…" autofocus>
+    <button id="go" onclick="doSearch()">搜 索</button>
+  </div>
+  <div class="hints" id="hints"></div>
+
+  <div class="toolbar" id="toolbar" style="display:none">
+    <div class="sum" id="sum"></div>
+    <div class="tabs" id="tabs">
+      <div class="tab act" data-t="all" onclick="setType(this)">全部</div>
+      <div class="tab" data-t="115" onclick="setType(this)">115 分享</div>
+      <div class="tab" data-t="ed2k" onclick="setType(this)">ED2K</div>
+    </div>
+    <select class="sel" id="sort" onchange="render()">
+      <option value="default">默认顺序</option>
+      <option value="size_desc">体积：大 → 小</option>
+      <option value="size_asc">体积：小 → 大</option>
+      <option value="time_desc">时间：新 → 旧</option>
+      <option value="time_asc">时间：旧 → 新</option>
+    </select>
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty">输入关键词，开始搜。</div>
+</div>
+
+<script>
+let done = null, curType = 'all';
+
+const HINTS = ['权力的游戏', '梦响年代', '2024', '2160p', 'HDR', 'S03E01'];
+document.getElementById('hints').innerHTML = HINTS.map(h =>
+  `<span class="hint" onclick="document.getElementById('q').value='${h}';doSearch()">${h}</span>`).join('');
+
+document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function parseSize(s){
+  if (!s) return 0;
+  const m = String(s).match(/([\d.]+)\s*(B|KB|MB|GB|TB)/i); if (!m) return 0;
+  const u = {B:1,KB:1024,MB:1024**2,GB:1024**3,TB:1024**4}[m[2].toUpperCase()];
+  return parseFloat(m[1]) * u;
+}
+
+async function doSearch(){
+  const q = document.getElementById('q').value.trim();
+  if (!q) return;
+  document.getElementById('empty').style.display = 'block';
+  document.getElementById('empty').innerHTML = '<div class="spinner"></div>正在搜…';
+  document.getElementById('toolbar').style.display = 'none';
+  document.getElementById('list').innerHTML = '';
+  document.getElementById('go').disabled = true;
+  try{
+    const r = await fetch('/api/search?q=' + encodeURIComponent(q));
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.msg || '搜索失败');
+    done = d; curType = 'all';
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('act', t.dataset.t === 'all'));
+    document.getElementById('toolbar').style.display = 'flex';
+    document.getElementById('sum').textContent = `“${q}” 命中 ${d.count} 条 · 解锁状态: ${d.unlocked ? '已解锁' : '未解锁'} · 单价 ${d.cost ?? '-'} 积分`;
+    render();
+  }catch(e){
+    document.getElementById('empty').style.display = 'block';
+    document.getElementById('empty').innerHTML = `<div class="err">${esc(e.message)}</div>`;
+  }finally{
+    document.getElementById('go').disabled = false;
+  }
+}
+
+function setType(el){
+  curType = el.dataset.t;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('act', t === el));
+  render();
+}
+
+function render(){
+  if (!done) return;
+  let arr = (done.data || []).filter(x => curType === 'all' || String(x.type) === curType);
+  const s = document.getElementById('sort').value;
+  if (s === 'size_desc') arr.sort((a,b)=>parseSize(b.size)-parseSize(a.size));
+  else if (s === 'size_asc') arr.sort((a,b)=>parseSize(a.size)-parseSize(b.size));
+  else if (s === 'time_desc') arr.sort((a,b)=>String(b.time||'').localeCompare(String(a.time||'')));
+  else if (s === 'time_asc') arr.sort((a,b)=>String(a.time||'').localeCompare(String(b.time||'')));
+
+  if (!arr.length){
+    document.getElementById('list').innerHTML = '';
+    document.getElementById('empty').style.display = 'block';
+    document.getElementById('empty').textContent = '这个分类下没东西，换个词试试。';
+    return;
+  }
+  document.getElementById('empty').style.display = 'none';
+  document.getElementById('list').innerHTML = arr.map((x,i) => {
+    const isE = String(x.type) === 'ed2k';
+    const chips = [];
+    if (x.quality) chips.push(`<span class="chip q">${esc(x.quality)}</span>`);
+    if (x.season_episode) chips.push(`<span class="chip se">${esc(x.season_episode)}</span>`);
+    if (x.size) chips.push(`<span class="chip sz">${esc(x.size)}</span>`);
+    if (x.file_count) chips.push(`<span class="chip">${esc(x.file_count)} 个文件</span>`);
+    if (x.sharer) chips.push(`<span class="chip who">分享者: ${esc(x.sharer)}</span>`);
+    if (x.time) chips.push(`<span class="chip">${esc(x.time)}</span>`);
+    return `<div class="card">
+      <div class="row1"><div class="tt">${esc(x.title || '(无标题)')}</div>
+        <span class="tag ${isE?'e':'s'}">${isE?'ED2K':'115 分享'}</span></div>
+      <div class="meta">${chips.join('')}</div>
+      <div class="lk"><code>${esc(x.link || '')}</code>
+        <button onclick="copyLink(this, ${i})">复制链接</button></div>
+    </div>`;
+  }).join('');
+
+  // 用渲染后的顺序存一下，复制按钮按下标取
+  window._cur = arr;
+}
+
+async function copyLink(btn, i){
+  const link = (window._cur[i] || {}).link || '';
+  try{
+    await navigator.clipboard.writeText(link);
+    btn.textContent = '✓ 已复制'; btn.classList.add('done');
+    setTimeout(()=>{ btn.textContent = '复制链接'; btn.classList.remove('done'); }, 1500);
+  }catch(e){
+    const ta = document.createElement('textarea'); ta.value = link; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+    btn.textContent = '✓ 已复制'; btn.classList.add('done');
+    setTimeout(()=>{ btn.textContent = '复制链接'; btn.classList.remove('done'); }, 1500);
+  }
+}
+
+async function loadStatus(){
+  try{
+    const r = await fetch('/api/status'); const d = await r.json();
+    if (d.ok) document.getElementById('st').innerHTML =
+      `账号 <b>${esc(d.username)}</b> · 积分 <b>${esc(d.credits)}</b> · <span style="color:var(--grn)">token OK</span>`;
+    else document.getElementById('st').innerHTML = `<span style="color:var(--red)">token 异常: ${esc(d.msg||'')}</span>`;
+  }catch(e){ document.getElementById('st').textContent = '状态加载失败'; }
+}
+loadStatus();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+services:
+  mediascout-search:
+    build: .
+    container_name: mediascout-search
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      UPSTREAM_BASE: "http://39.106.169.21:6161"
+      ACCOUNT_USER: "xiaoxu"
+      ACCOUNT_PASS: "bws3b7eh"
+      TOKEN_FILE: "/app/data/token.json"
+      CACHE_TTL: "30"
+      PORT: "6162"
+    volumes:
+      - ./data:/app/data
