@@ -1,5 +1,6 @@
 services:
   mediascout-search:
+    image: ghcr.io/haoyu010/mediascout-search:latest
     build: .
     container_name: mediascout-search
     restart: unless-stopped
